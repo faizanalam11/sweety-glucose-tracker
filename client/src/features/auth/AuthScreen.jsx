@@ -76,7 +76,9 @@ export default function AuthScreen({ onAuth }) {
             {busy ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}
           </Button>
         </form>
-        <p className="hint">Demo login: demo@sweety.local / DemoPass123</p>
+        {mode === "login" && (
+          <p className="hint">Demo login: demo@sweety.local / DemoPass123</p>
+        )}
       </section>
     </main>
   );
