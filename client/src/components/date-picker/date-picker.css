@@ -1,0 +1,188 @@
+.date-picker-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-picker-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.date-picker-popover .popover-anchor {
+  width: auto;
+}
+
+button.date-picker-control {
+  height: 28px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+button.date-picker-control:hover {
+  border-color: var(--hover-line, #c8bfb0);
+}
+
+button.date-picker-control:focus,
+button.date-picker-control.is-open {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring, 0 0 0 2px rgba(31, 122, 92, 0.14));
+}
+
+.date-picker-icon,
+.date-picker-chevron {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.date-picker-chevron {
+  transition: transform 120ms ease;
+}
+
+button.date-picker-control.is-open .date-picker-chevron {
+  transform: rotate(180deg);
+}
+
+.date-picker-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.date-picker-popover .popover-panel {
+  width: 240px;
+  padding: 8px;
+  gap: 6px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.calendar-month {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+button.calendar-nav {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+button.calendar-nav:hover:not(:disabled) {
+  background: var(--hover-bg, #f5f2eb);
+}
+
+button.calendar-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+button.calendar-day {
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+button.calendar-day:hover:not(:disabled) {
+  background: var(--hover-bg, #f5f2eb);
+}
+
+button.calendar-day.is-today {
+  border-color: var(--line);
+}
+
+button.calendar-day.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+button.calendar-day.is-selected:hover:not(:disabled) {
+  background: var(--accent-hover, #19634a);
+  border-color: var(--accent-hover, #19634a);
+}
+
+button.calendar-day.is-outside {
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+button.calendar-day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.calendar-footer {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+button.calendar-today {
+  height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+button.calendar-today:hover {
+  background: var(--hover-bg, #f5f2eb);
+}
