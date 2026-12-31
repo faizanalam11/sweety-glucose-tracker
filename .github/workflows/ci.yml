@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: sweety
+          POSTGRES_PASSWORD: sweety
+          POSTGRES_DB: sweety
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd="pg_isready -U sweety -d sweety"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      JWT_SECRET: ci-test-secret
+      CLIENT_ORIGIN: http://localhost:5173
+      DATABASE_URL: postgresql://sweety:sweety@127.0.0.1:55433/sweety
+      REDIS_URL: redis://127.0.0.1:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm run install:all
+
+      - name: Validate Docker Compose config
+        run: docker compose config --quiet
+
+      - name: Run database migrations
+        run: npm run migrate
+
+      - name: Run server unit and integration tests
+        run: npm test
+
+      - name: Run client unit and component tests
+        run: npm run test:client
+
+      - name: Build client
+        run: npm --prefix client run build
