@@ -1,0 +1,23 @@
+{
+  "name": "sweety-glucose-tracker",
+  "private": true,
+  "description": "Sweety — blood glucose tracker (React, Express, PostgreSQL)",
+  "scripts": {
+    "db:up": "docker compose up -d db redis",
+    "db:down": "docker compose down",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client\"",
+    "migrate": "npm --prefix server run migrate",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "test:all": "npm test && npm run test:client",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
